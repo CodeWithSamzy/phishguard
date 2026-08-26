@@ -16,6 +16,12 @@ app.get("/health", (_, res) => {
 
 app.use("/api/analyze", analyzeRoutes);
 
-app.listen(PORT, () => {
-  console.log(`🎣 PhishGuard server running on port ${PORT}`);
-});
+// Only bind a port when running locally / on a traditional host.
+// On Vercel, the app is imported as a serverless function instead.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🎣 PhishGuard server running on port ${PORT}`);
+  });
+}
+
+export default app;
